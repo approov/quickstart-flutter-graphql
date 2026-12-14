@@ -1,13 +1,14 @@
-# Approov Quickstart: Flutter GraphQL
+# Approov Flutter GraphQL quickstart (deprecated)
 
-[Approov](https://approov.io) is an API security solution used to verify that requests received by your backend services originate from trusted versions of your mobile apps.
+> [!WARNING]
+> This quickstart and its [Todo app tutorial](TODO-APP.md) are deprecated. Do not use these examples for new integrations.
 
-This is an Approov integration quickstart for using Flutter with GraphQL, specifically a Dart client for GraphQL subscriptions via [Absinthe](http://absinthe-graphql.org/) sockets. Additionally, a step-by-step tutorial guide using a [Todo App](https://github.com/approov/quickstart-flutter-graphql/blob/master/TODO-APP.md) is also available.
+For a Flutter app that uses GraphQL, [contact Approov Support](https://approov.io/info/technical-support) with your Flutter version, GraphQL client and the transports you use for queries, mutations and subscriptions.
 
-Note that the minimum OS requirement for iOS is 12 and for Android the minimum SDK version is 23 (Android 6.0). You cannot use Approov in apps that need to support OS versions older than this.
+For ordinary HTTP requests, see the [Flutter HTTP quickstart](https://github.com/approov/quickstart-flutter-httpclient). It covers the HTTP client only.
 
-> ## ⚠️ CAUTION
-> **This quickstart does not currently work because the packages in https://github.com/absinthe-graphql/absinthe-socket have not been updated to be compatible with Flutter 3.x versions. Please contact Approov support if you require an updated version.**
+<details>
+<summary>Historical installation instructions</summary>
 
 ## ADDING APPROOV ENABLED FLUTTER GRAPHQL
 
@@ -65,7 +66,14 @@ pod install
 
 in the directory containing the ios project files.
 
-### USING APPROOV FOR GRAPHQL REQUESTS
+</details>
+
+## Using Approov for GraphQL requests
+
+**Deprecated.** The `ApproovClient` and `HttpLink` example is here for teams maintaining older apps. For migration guidance, [contact Approov Support](https://approov.io/info/technical-support) with your client name and version.
+
+<details>
+<summary>Historical GraphQL request example</summary>
 
 Approov provides a drop in replacement for the Flutter native Http Client. Here is an example of how it can be used in initialization for a the GraphQL client in the `HttpLink`:
 
@@ -101,7 +109,14 @@ static ValueNotifier<GraphQLClient> initializeClient(String token) {
 
 The `<enter-your-config-string-here>` is a custom string that configures your Approov account access. This will have been provided in your Approov onboarding email.
 
-## USING APPROOV FOR GRAPHQL SUBSCRIPTIONS
+</details>
+
+## Using Approov for GraphQL subscriptions
+
+**Deprecated.** The Absinthe socket dependency used in this example is incompatible with Flutter 3.x. HTTP request protection does not cover the separate WebSocket connection.
+
+<details>
+<summary>Historical subscription example</summary>
 
 You may also need to instantiate the `AbsintheSocket` with an additional parameter in order to support Approov in GraphQL subscriptions over web sockets:
 
@@ -113,6 +128,11 @@ _socket = AbsintheSocket(
           params: {"Authorization": Config.auth_token}),
     );
 ```
+
+</details>
+
+<details>
+<summary>Historical testing and deployment notes</summary>
 
 ## CHECKING IT WORKS
 
@@ -131,3 +151,5 @@ To actually protect your APIs and/or secrets there are some further steps. Appro
 Note that it is possible to use both approaches side-by-side in the same app.
 
 See [REFERENCE](https://github.com/approov/quickstart-flutter-httpclient/blob/master/REFERENCE.md) for a complete list of all of the `ApproovService` methods.
+
+</details>
